@@ -1,6 +1,6 @@
 # SteuerAssistent - German Tax Advisor RAG Chatbot
 
-**Live demo: https://tax-easy.onrender.com** — hosted on a free tier, so the first request
+**Live demo: https://tax-easy.onrender.com** : hosted on a free tier, so the first request
 after a period of inactivity takes about a minute while the service wakes up.
 
 A hallucination-resistant chatbot for German tax law, grounded via retrieval-augmented generation (RAG) over:
@@ -17,7 +17,7 @@ fails with a 404, check the model id first.
 
 ## Prerequisites
 
-- **Python 3.11+** (this repo was scaffolded in an environment without a working Python install — install one from [python.org](https://www.python.org/downloads/) before continuing)
+- **Python 3.11+** (this repo was scaffolded in an environment without a working Python install, install one from [python.org](https://www.python.org/downloads/) before continuing)
 - **Node.js 18+** (already available)
 - A Google AI Studio API key with access to Gemini and the embeddings API: https://aistudio.google.com/apikey
 
@@ -35,13 +35,13 @@ Edit `backend/.env` and set `GOOGLE_API_KEY=<your key>`.
 
 ### Run ingestion once (before starting the server)
 
-This downloads EStG/UStG/AO, parses and chunks them, embeds them, and stores them in Chroma. It also does a first-run "baseline" sync of the BFH ruling feed (no historical backfill — only rulings published *after* the baseline run will be ingested on subsequent runs).
+This downloads EStG/UStG/AO, parses and chunks them, embeds them, and stores them in Chroma. It also does a first-run "baseline" sync of the BFH ruling feed (no historical backfill. Only rulings published *after* the baseline run will be ingested on subsequent runs).
 
 ```bash
 python -m app.ingestion.cli all
 ```
 
-Re-running this command later (e.g. weekly) is safe and idempotent: laws are re-parsed and upserted (no duplicates), and only *new* BFH rulings since the last run are downloaded and added. This is the script to hook into a scheduler (cron / Windows Task Scheduler) for weekly updates — that wiring isn't set up yet, so run it manually for now:
+Re-running this command later (e.g. weekly) is safe and idempotent: laws are re-parsed and upserted (no duplicates), and only *new* BFH rulings since the last run are downloaded and added. This is the script to hook into a scheduler (cron / Windows Task Scheduler) for weekly updates, that wiring isn't set up yet, so run it manually for now:
 
 ```bash
 python -m app.ingestion.cli rulings   # weekly update only
@@ -67,7 +67,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 — the Vite dev server proxies `/api` requests to the backend on port 8000.
+Open http://localhost:5173 : the Vite dev server proxies `/api` requests to the backend on port 8000.
 
 ## Project structure
 
@@ -118,7 +118,7 @@ Design decisions worth knowing:
 - **Collection never breaks a request.** Analytics write failures are logged and swallowed.
 - **Kill switch**: set `ANALYTICS_ENABLED=false` in `backend/.env` to stop collecting entirely.
 - The database is gitignored because it holds self-reported personal data (income, family
-  situation, medical costs). If you deploy this, that data brings **GDPR obligations** — a
+  situation, medical costs). If you deploy this, that data brings **GDPR obligations**, a
   lawful basis for processing, a privacy policy, a retention limit, and a way to honour
   deletion requests. The in-app note tells users their submissions are stored for analysis,
   but that note is not by itself a privacy policy.
