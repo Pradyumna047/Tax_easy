@@ -2,13 +2,13 @@
 
 A hallucination-resistant chatbot for German tax law, grounded via retrieval-augmented generation (RAG) over:
 
-- **EStG** (Einkommensteuergesetz / income tax), **UStG** (Umsatzsteuergesetz / VAT), **AO** (Abgabenordnung / general tax code) — downloaded directly from [gesetze-im-internet.de](https://www.gesetze-im-internet.de) (Bundesministerium der Justiz).
-- **BFH** (Bundesfinanzhof) court rulings — pulled from the official [rechtsprechung-im-internet.de](https://www.rechtsprechung-im-internet.de) RSS feed.
+- **EStG** (Einkommensteuergesetz / income tax), **UStG** (Umsatzsteuergesetz / VAT), **AO** (Abgabenordnung / general tax code): downloaded directly from [gesetze-im-internet.de](https://www.gesetze-im-internet.de) (Bundesministerium der Justiz).
+- **BFH** (Bundesfinanzhof) court rulings: pulled from the official [rechtsprechung-im-internet.de](https://www.rechtsprechung-im-internet.de) RSS feed.
 
 The backend embeds this text with Google's `gemini-embedding-001` and stores it in a local persistent Chroma vector database. Answers are generated with Gemini `gemini-3.6-flash` (temperature `0.1`), strictly grounded in retrieved context, with every answer citing its exact source (§ or ruling) and linking back to the official document.
 
 Both model ids are configurable in `backend/.env`. Note that Google retires older models for
-new API keys — `gemini-2.5-flash` and `text-embedding-004` both return `404 "no longer
+new API keys, `gemini-2.5-flash` and `text-embedding-004` both return `404 "no longer
 available"` on keys created after their retirement, so if generation or embedding suddenly
 fails with a 404, check the model id first.
 
@@ -88,8 +88,8 @@ Submitted tax-profile details and chat questions are recorded for later analysis
 
 Two event types land in the single `events` table:
 
-- `profile_submit` — written when the user clicks **Apply details** in the tax-profile panel.
-- `chat_message` — written for every question, including the profile attached at the time and
+- `profile_submit` : written when the user clicks **Apply details** in the tax-profile panel.
+- `chat_message` : written for every question, including the profile attached at the time and
   an `outcome` of `answered`, `quota_exhausted`, or `error`, so failed answers stay visible.
 
 Profile fields are stored both as flattened columns (so analysis is plain SQL) and as a
@@ -122,6 +122,6 @@ Design decisions worth knowing:
 
 ## Notes on scope
 
-- Court ruling ingestion only covers the **Bundesfinanzhof (BFH)**, Germany's federal fiscal/tax court — the most directly tax-relevant of the courts published on rechtsprechung-im-internet.de.
+- Court ruling ingestion only covers the **Bundesfinanzhof (BFH)**, Germany's federal fiscal/tax court which is the most directly tax-relevant of the courts published on rechtsprechung-im-internet.de.
 - No historical ruling backfill was performed by design; only EStG/UStG/AO (always ingested in full current-consolidated form) plus BFH rulings published from the first ingestion run onward are in the knowledge base.
 - The chatbot provides general information, not personalized or binding tax advice — this is stated in the UI disclaimer and enforced in the system prompt.
