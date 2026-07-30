@@ -137,10 +137,10 @@ cd hf-space && git add -A && git commit -m "Deploy UI" && git push
 
 Repeat steps 2–3 whenever the UI changes.
 
-> The project `README.md` already carries `sdk: static` frontmatter. That only takes effect
-> in a repo Hugging Face actually serves as a Space, so it does nothing on GitHub and nothing
-> for Route A — what matters is the frontmatter in the **Space repo's own** README, alongside
-> the `index.html` at its root.
+> The frontmatter above belongs in the **Space repo's own** `README.md`, alongside the
+> `index.html` at its root. The project `README.md` in this repo deliberately has none:
+> Space frontmatter only takes effect in a repo Hugging Face serves as a Space, so on GitHub
+> it would just render as a stray table.
 
 ---
 

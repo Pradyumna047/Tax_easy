@@ -1,12 +1,7 @@
---- 
-title: Tax Easy  
-emoji: 💰  
-colorFrom: blue  
-colorTo: indigo  
-sdk: static  
-pinned: false  
---- 
 # SteuerAssistent - German Tax Advisor RAG Chatbot
+
+**Live demo: https://tax-easy.onrender.com** — hosted on a free tier, so the first request
+after a period of inactivity takes about a minute while the service wakes up.
 
 A hallucination-resistant chatbot for German tax law, grounded via retrieval-augmented generation (RAG) over:
 
@@ -73,9 +68,6 @@ npm run dev
 ```
 
 Open http://localhost:5173 — the Vite dev server proxies `/api` requests to the backend on port 8000.
-
-**Live demo:** https://tax-easy.onrender.com
-(free tier, the first request after 15 minutes idle takes a moment to wake)
 
 ## Project structure
 
