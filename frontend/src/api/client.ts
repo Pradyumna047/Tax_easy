@@ -2,6 +2,18 @@ import type { Lang } from "../i18n/translations";
 import type { TaxProfile } from "../profile/ProfileContext";
 import { getSessionId } from "./session";
 
+/**
+ * Where the backend lives. Empty (the default) keeps requests relative, which covers both
+ * local development (Vite proxies /api to :8000) and single-service deploys where FastAPI
+ * serves this build. Set VITE_API_BASE_URL at build time when the UI is hosted separately
+ * from the backend - the backend's CORS_ORIGINS must then include the UI's origin.
+ */
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
+function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 export interface Citation {
   label: string;
   source_url: string;
@@ -51,7 +63,7 @@ export async function sendChatMessage(
 ): Promise<ChatResponse> {
   const hasProfileData = profile && Object.values(profile).some((v) => v !== undefined && v !== "");
 
-  const response = await fetch("/api/chat", {
+  const response = await fetch(apiUrl("/api/chat"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -76,7 +88,7 @@ export async function sendChatMessage(
  */
 export async function submitProfileForAnalytics(profile: TaxProfile, lang: Lang): Promise<void> {
   try {
-    await fetch("/api/analytics/profile-submit", {
+    await fetch(apiUrl("/api/analytics/profile-submit"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

@@ -4,20 +4,33 @@ __pycache__/
 .venv/
 venv/
 
-# Backend secrets and generated data.
-# backend/data/ also holds analytics.sqlite3, which contains self-reported personal
-# data (income, family, health costs) - it must never be committed.
+# Backend secrets
 backend/.env
-backend/data/
-*.sqlite3
-*.sqlite3-wal
-*.sqlite3-shm
+
+# Generated data under backend/data/ is ignored by default, with one deliberate
+# exception: the Chroma vector store is committed so a deployment has a working
+# knowledge base without re-running ingestion (which would cost hundreds of
+# embedding API calls on every cold start).
+# Note: no blanket *.sqlite3 rule here - Chroma's own file is chroma.sqlite3.
+backend/data/*
+!backend/data/chroma/
+
+# Collected personal data (income, family, medical costs) - never commit.
+backend/data/analytics.sqlite3
+backend/data/analytics.sqlite3-shm
+backend/data/analytics.sqlite3-wal
 
 # Node / frontend
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
+# Built frontend copied in by Docker
+backend/static/
+
 # Editor / OS
 .DS_Store
 Thumbs.db
+
+# TypeScript incremental build cache
+*.tsbuildinfo

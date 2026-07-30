@@ -1,0 +1,21 @@
+# Render blueprint: one free Docker web service serving both the UI and the API.
+# Render injects $PORT, which the Dockerfile's CMD already honours.
+services:
+  - type: web
+    name: tax-easy
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      # sync: false means Render prompts for the value instead of storing it in git.
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      # Set to false if you'd rather not collect submitted input from public visitors.
+      - key: ANALYTICS_ENABLED
+        value: "true"

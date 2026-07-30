@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.analytics.store import init_db
 from app.api import analytics, chat, health
@@ -23,3 +24,9 @@ app.include_router(analytics.router, prefix="/api")
 @app.on_event("startup")
 def _startup() -> None:
     init_db()
+
+
+# Mounted last, and only when a build exists, so the catch-all never shadows /api/*.
+# In local development this directory is absent and Vite serves the UI on :5173 instead.
+if settings.static_dir.is_dir():
+    app.mount("/", StaticFiles(directory=settings.static_dir, html=True), name="frontend")

@@ -66,5 +66,14 @@ class Settings(BaseSettings):
     def analytics_db_path(self) -> Path:
         return self.data_dir / "analytics.sqlite3"
 
+    @property
+    def static_dir(self) -> Path:
+        """Built frontend, served by this app in production so one service covers UI + API.
+
+        The Docker build copies frontend/dist here; in local development it doesn't exist
+        and the Vite dev server serves the UI instead.
+        """
+        return BACKEND_DIR / "static"
+
 
 settings = Settings()

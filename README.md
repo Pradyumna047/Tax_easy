@@ -1,3 +1,11 @@
+--- 
+title: Tax Easy  
+emoji: 💰  
+colorFrom: blue  
+colorTo: indigo  
+sdk: static  
+pinned: false  
+--- 
 # SteuerAssistent - German Tax Advisor RAG Chatbot
 
 A hallucination-resistant chatbot for German tax law, grounded via retrieval-augmented generation (RAG) over:

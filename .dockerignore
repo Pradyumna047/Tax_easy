@@ -1,0 +1,28 @@
+# Secrets must never enter an image layer. The container gets its key from the
+# host's environment/secrets instead.
+backend/.env
+
+# Collected personal data - stays local, never shipped in an image.
+backend/data/analytics.sqlite3
+backend/data/analytics.sqlite3-shm
+backend/data/analytics.sqlite3-wal
+
+# Regenerable ingestion intermediates (~5 MB). data/chroma is deliberately NOT
+# excluded: the built image needs the vector store to answer anything.
+backend/data/raw
+backend/data/processed
+
+# Installed/built inside the image instead of copied in.
+frontend/node_modules
+frontend/dist
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+
+# Not needed at runtime.
+.git
+.gitignore
+.claude
+DEPLOY.md
