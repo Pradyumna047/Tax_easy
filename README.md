@@ -1,7 +1,9 @@
 # SteuerAssistent - German Tax Advisor RAG Chatbot
 
-**Live demo: https://tax-easy.onrender.com** : hosted on a free tier, so the first request
+**Live app: https://tax-easy.onrender.com** : hosted on a free tier, so the first request
 after a period of inactivity takes about a minute while the service wakes up.
+
+**Live demo:  https://www.loom.com/share/419d3cb407c84a9385a94282d6079ada**
 
 A hallucination-resistant chatbot for German tax law, grounded via retrieval-augmented generation (RAG) over:
 
@@ -127,4 +129,5 @@ Design decisions worth knowing:
 
 - Court ruling ingestion only covers the **Bundesfinanzhof (BFH)**, Germany's federal fiscal/tax court which is the most directly tax-relevant of the courts published on rechtsprechung-im-internet.de.
 - No historical ruling backfill was performed by design; only EStG/UStG/AO (always ingested in full current-consolidated form) plus BFH rulings published from the first ingestion run onward are in the knowledge base.
-- The chatbot provides general information, not personalized or binding tax advice — this is stated in the UI disclaimer and enforced in the system prompt.
+- The chatbot provides general information, as well as custom response. These are not official binding tax advice, this is stated in the UI disclaimer and enforced in the system prompt.
+- System is flexible enough to be integrated with open model LLMs instead of close model LLMs for NLP. It'll give the host absolute control over system parameters and can be tuned at will as per needs.
